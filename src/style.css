@@ -70,3 +70,57 @@ h1 {
         width: 100%;
     }
 }
+
+.compression-selector {
+    margin: 1.5rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.compression-selector label {
+    font-weight: 600;
+    font-size: 1rem;
+    color: #292929FF;
+}
+
+.compression-dropdown {
+    padding: 0.75rem 1rem;
+    font-family: monospace;
+    font-size: 0.95rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    background-color: white;
+    color: #292929FF;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 280px;
+    text-align: center;
+}
+
+.compression-dropdown:hover {
+    border-color: #646cff;
+}
+
+.compression-dropdown:focus {
+    outline: none;
+    border-color: #535bf2;
+    box-shadow: 0 0 0 3px rgba(83, 91, 242, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+    .compression-selector label {
+        color: rgba(255, 255, 255, 0.87);
+    }
+
+    .compression-dropdown {
+        background-color: #1a1a1a;
+        color: rgba(255, 255, 255, 0.87);
+        border-color: #363636;
+    }
+
+    .compression-dropdown:hover {
+        border-color: #646cff;
+    }
+}

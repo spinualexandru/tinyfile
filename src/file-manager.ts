@@ -1,4 +1,5 @@
 import {Compressor} from "./compressor.ts";
+import type {CompressionMethod} from "./compressor.ts";
 
 export class FileManager {
     element: HTMLDivElement;
@@ -7,6 +8,7 @@ export class FileManager {
     submitButton: HTMLButtonElement;
     downloadButton: HTMLButtonElement;
     outputMessageElement: HTMLDivElement;
+    compressionMethodElement: HTMLSelectElement;
     file: File | null = null;
     compressedFile: File | Blob | null = null;
     compressor: Compressor;
@@ -18,7 +20,8 @@ export class FileManager {
         this.fileLabelElement = _element.querySelector('label') as HTMLLabelElement;
         this.downloadButton = document.querySelector('.download') as HTMLButtonElement;
         this.outputMessageElement = document.querySelector('.output-message') as HTMLDivElement;
-        this.compressor = new Compressor(new File([], ''));
+        this.compressionMethodElement = document.querySelector('#compression-method') as HTMLSelectElement;
+        this.compressor = new Compressor(new File([], ''), 'balanced');
 
     }
 
@@ -26,6 +29,12 @@ export class FileManager {
         this.fileElement.addEventListener('change', this.onFileSelected.bind(this));
         this.submitButton.addEventListener('click', this.onSubmit.bind(this));
         this.downloadButton.addEventListener('click', this.onDownload.bind(this));
+        this.compressionMethodElement.addEventListener('change', this.onCompressionMethodChange.bind(this));
+    }
+
+    onCompressionMethodChange(event: Event) {
+        const method = (event.target as HTMLSelectElement).value as CompressionMethod;
+        this.compressor.setCompressionMethod(method);
     }
 
     clear() {

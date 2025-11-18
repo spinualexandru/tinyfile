@@ -1,8 +1,13 @@
 import './style.css'
 import Logo from '/logo.png'
 import {FileManager} from "./file-manager.ts";
+import {COMPRESSION_METHODS} from "./compressor.ts";
 
 const acceptedFileTypes = ['image/png', 'image/jpeg', 'image/gif', 'image/svg+xml', 'image/webp', 'image/avif'];
+
+const compressionMethodsOptions = COMPRESSION_METHODS.map(method =>
+  `<option value="${method.value}"${method.value === 'balanced' ? ' selected' : ''}>${method.label}</option>`
+).join('');
 
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   <div>
@@ -14,7 +19,13 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     <div class="file-picker">
         <input type="file" accept="${acceptedFileTypes}" id="file" />
         <label for="file">Choose a file</label>
-        
+
+    </div>
+    <div class="compression-selector">
+        <label for="compression-method">Compression Method:</label>
+        <select id="compression-method" class="compression-dropdown">
+            ${compressionMethodsOptions}
+        </select>
     </div>
     <div class="card">
       <button class="button compress" type="button">Submit</button>
