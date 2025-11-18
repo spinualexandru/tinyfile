@@ -9,11 +9,17 @@
     "preview": "vite preview"
   },
   "devDependencies": {
+    "@types/aes-js": "^3.1.4",
+    "@types/libsodium-wrappers": "^0.7.14",
     "compressorjs": "^1.2.1",
     "typescript": "~5.8.3",
     "vite": "^7.0.4"
   },
   "dependencies": {
-    "@silvia-odwyer/photon": "^0.3.3"
+    "@silvia-odwyer/photon": "^0.3.3",
+    "aes-js": "^3.1.2",
+    "libsodium-wrappers": "^0.7.15",
+    "tweetnacl": "^1.0.3",
+    "tweetnacl-util": "^0.15.1"
   }
 }
